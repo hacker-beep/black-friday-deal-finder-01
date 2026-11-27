@@ -3,9 +3,9 @@
 // the filter controls and the deal-detail overlay. All deal data lives in
 // data.js; all filtering in filters.js; all DOM building in render.js.
 
-import { CHECKED_LABEL, COMPARE, DEALS } from "./data.js";
+import { CHECKED_LABEL, COMPARE, DEALS, HERO_RECHECK_LABEL } from "./data.js";
 import { CATEGORIES, applyFilters, defaultState, stateFromUrl, stateToQuery, storeList } from "./filters.js";
-import { renderCompare, renderDetail, renderGrid } from "./render.js";
+import { renderCompare, renderDetail, renderGrid, renderHero, renderTop5 } from "./render.js";
 import { discountPercent } from "./verdict.js";
 
 const dealsById = Object.fromEntries(DEALS.map((deal) => [deal.id, deal]));
@@ -102,6 +102,20 @@ function boot() {
 
   buildChips();
   buildStoreFilter();
+
+  // Hero + Top 5, computed from the real data — never hand-picked.
+  // Ranked by EXACT discount (highest first); ties break by product name,
+  // then id, so the order is deterministic. The #1 deal is the hero.
+  const ranked = [...DEALS].sort((a, b) => {
+    const da = 1 - a.sale / a.usual;
+    const db = 1 - b.sale / b.usual;
+    if (db !== da) return db - da;
+    if (a.product !== b.product) return a.product < b.product ? -1 : 1;
+    return a.id < b.id ? -1 : 1;
+  });
+  renderHero($("hero"), ranked[0], CHECKED_LABEL, HERO_RECHECK_LABEL, openDetail);
+  renderTop5($("top5"), ranked.slice(0, 5), openDetail);
+
   renderCompare(compareList, COMPARE, dealsById, CHECKED_LABEL);
   $("compare").hidden = compareList.children.length === 0;
 

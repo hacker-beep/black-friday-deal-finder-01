@@ -42,7 +42,7 @@ body {
 .masthead {
   background: var(--navy);
   color: #fff;
-  padding: 18px 20px 12px;
+  padding: 12px 20px 8px;
   border-bottom: 5px solid var(--amber);
 }
 
@@ -99,11 +99,116 @@ body {
 }
 .checked-line strong { color: #fff; }
 
+/* ---------- Hero (Deal of the Day) ---------- */
+.hero {
+  margin-top: 18px;
+  background: linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 100%);
+  color: #fff;
+  border-radius: 12px;
+  border-bottom: 5px solid var(--amber);
+  padding: 10px 26px;
+}
+.hero-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.hero-left { min-width: 0; }
+.hero-kicker {
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+  text-transform: uppercase;
+}
+.hero-product {
+  margin: 6px 0 2px;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.hero-store { margin: 0 0 10px; font-size: 1rem; color: #c6d2e2; }
+.hero-verdict { font-size: 0.95rem; padding: 5px 10px; }
+.hero-checked { margin: 10px 0 0; font-size: 0.85rem; color: #c6d2e2; max-width: 700px; line-height: 1.45; }
+.hero-link {
+  margin-top: 12px;
+  display: inline-block;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--amber);
+  text-decoration: none;
+  border-bottom: 2px solid var(--amber);
+}
+.hero-link:hover { color: #fff; }
+.hero-right { text-align: right; flex-shrink: 0; }
+.hero-price {
+  font-size: 4.5rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.hero-was { margin-top: 8px; font-size: 1.05rem; color: #c6d2e2; }
+.hero-was s { color: #c6d2e2; }
+.hero-discount {
+  display: inline-block;
+  margin-top: 8px;
+  background: var(--red);
+  color: #fff;
+  font-size: 1.7rem;
+  font-weight: 900;
+  border-radius: 8px;
+  padding: 5px 14px;
+}
+
+/* ---------- Top 5 right now ---------- */
+.top5 {
+  margin-top: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 18px 4px;
+}
+.top5-heading { margin: 0 0 4px; font-size: 1.35rem; }
+.top5-list { list-style: none; margin: 0; padding: 0; }
+.top5-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 4px;
+  cursor: pointer;
+}
+.top5-row + .top5-row { border-top: 1px solid var(--line); }
+.top5-row:hover { background: #fafbfc; }
+.top5-rank {
+  width: 26px; height: 26px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--navy);
+  font-weight: 900;
+  font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.top5-product { flex: 1; min-width: 0; font-weight: 800; font-size: 0.98rem; }
+.top5-store { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.top5-price { font-size: 1.15rem; font-weight: 900; color: var(--navy); }
+.top5-discount {
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #fff;
+  background: var(--red);
+  border-radius: 5px;
+  padding: 3px 8px;
+}
+
 /* ---------- Filters ---------- */
 .filters {
   background: #fff;
   border-bottom: 1px solid var(--line);
-  padding: 12px 20px 10px;
+  padding: 8px 20px 6px;
   position: sticky;
   top: 0;
   z-index: 20;
@@ -151,7 +256,7 @@ body {
 
 .chips {
   max-width: 1180px;
-  margin: 10px auto 0;
+  margin: 8px auto 0;
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
@@ -176,7 +281,7 @@ body {
 
 .result-line {
   max-width: 1180px;
-  margin: 8px auto 0;
+  margin: 6px auto 0;
   font-size: 0.88rem;
   color: var(--muted);
 }
@@ -187,7 +292,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 20px 30px; }
 
 section h2 {
   font-size: 1.25rem;
-  margin: 22px 0 4px;
+  margin: 10px 0 4px;
   letter-spacing: -0.01em;
 }
 .section-note { margin: 0 0 12px; font-size: 0.9rem; color: var(--muted); }
@@ -367,6 +472,13 @@ footer p { margin: 0 0 10px; }
   .deal-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
+  .hero-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .hero-right { text-align: left; }
+  .hero-product { font-size: 1.7rem; }
+  .hero-price { font-size: 4rem; }
+  .hero-discount { font-size: 1.5rem; }
+  .top5-row { flex-wrap: wrap; gap: 6px 10px; }
+  .top5-product { flex-basis: calc(100% - 42px); }
   .deal-grid { grid-template-columns: 1fr; }
   .brand h1 { font-size: 1.6rem; }
   .tagline { font-size: 0.72rem; }

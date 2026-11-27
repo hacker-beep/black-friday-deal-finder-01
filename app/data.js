@@ -13,6 +13,12 @@
 
 export const CHECKED_LABEL = "27 Nov 2026, 14:15 WIB";
 
+// Hero re-check: the Deal of the Day price was re-verified live on the
+// store page at build time (Best Buy product page + dealnews, both still
+// $799.99, Save $1,700, comp value $2,499.99). Frozen as a static string
+// like CHECKED_LABEL so the hand-in program stays deterministic.
+export const HERO_RECHECK_LABEL = "27 Nov 2026, 20:34 WIB";
+
 // verdict: "new-low" = lowest price ever reported for this product.
 // "strong" = a big cut, or within a few dollars of the lowest ever.
 // "routine" = small discount or an inflated "was" price, listed honestly.

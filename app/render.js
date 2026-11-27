@@ -121,6 +121,75 @@ export function renderCompare(container, groups, dealsById, checkedLabel) {
   }
 }
 
+export function renderHero(container, deal, checkedLabel, recheckLabel, onOpen) {
+  container.textContent = "";
+  const inner = el("div", "hero-inner");
+
+  const left = el("div", "hero-left");
+  left.appendChild(el("span", "hero-kicker", "★ DEAL OF THE DAY"));
+  left.appendChild(el("h2", "hero-product", deal.product));
+  left.appendChild(el("p", "hero-store", deal.store + " · " + deal.category));
+  left.appendChild(el("span", "verdict " + deal.verdict + " hero-verdict", verdictLabel(deal.verdict)));
+  left.appendChild(el("p", "hero-checked",
+    "Checked " + checkedLabel + " — via " + deal.source + ". Re-checked " + recheckLabel + " — still " + money(deal.sale) + "."));
+  const link = el("a", "hero-link", "View at " + deal.store + " ↗");
+  link.href = storeUrl(deal);
+  link.target = "_blank";
+  link.rel = "noopener";
+  left.appendChild(link);
+  inner.appendChild(left);
+
+  const right = el("div", "hero-right");
+  right.appendChild(el("div", "hero-price", money(deal.sale)));
+  const was = el("div", "hero-was");
+  const struck = document.createElement("s");
+  struck.textContent = money(deal.usual);
+  was.appendChild(document.createTextNode("was "));
+  was.appendChild(struck);
+  right.appendChild(was);
+  right.appendChild(el("span", "hero-discount", "−" + discountPercent(deal.sale, deal.usual) + "%"));
+  inner.appendChild(right);
+
+  container.appendChild(inner);
+  container.addEventListener("click", (event) => {
+    if (event.target.closest("a")) return;
+    onOpen(deal.id);
+  });
+  container.style.cursor = "pointer";
+}
+
+// Ranked by discount from the real data: the caller passes the deals
+// already sorted by exact discount (highest first); this only renders.
+export function renderTop5(container, ranked, onOpen) {
+  container.textContent = "";
+  container.appendChild(el("h2", "top5-heading", "Top 5 right now"));
+
+  const list = el("ol", "top5-list");
+  for (let i = 0; i < ranked.length; i++) {
+    const deal = ranked[i];
+    const row = el("li", "top5-row");
+    row.tabIndex = 0;
+    row.setAttribute("role", "button");
+    row.setAttribute("aria-label", "Rank " + (i + 1) + ": " + deal.product + " at " + deal.store + ", " + money(deal.sale));
+    row.appendChild(el("span", "top5-rank", String(i + 1)));
+    row.appendChild(el("span", "top5-product", deal.product));
+    row.appendChild(el("span", "top5-store", deal.store));
+    row.appendChild(el("span", "top5-price", money(deal.sale)));
+    row.appendChild(el("span", "top5-discount", "−" + discountPercent(deal.sale, deal.usual) + "%"));
+    const open = (event) => {
+      if (event.target.closest("a")) return;
+      event.preventDefault();
+      onOpen(deal.id);
+    };
+    row.addEventListener("click", open);
+    row.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") open(event);
+    });
+    list.appendChild(row);
+  }
+  container.appendChild(list);
+}
+
 export function renderDetail(body, deal, siblings, checkedLabel) {
   body.textContent = "";
   body.appendChild(el("p", "detail-cat", deal.category + " · " + deal.store));
